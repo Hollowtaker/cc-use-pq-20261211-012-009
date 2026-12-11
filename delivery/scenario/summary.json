@@ -1,0 +1,36 @@
+{
+  "version": "coating-depot/1",
+  "site": "StockDesk",
+  "issued": 2000,
+  "from": 0,
+  "receipts": [
+    {
+      "label": "OldLineA",
+      "serial": "71001",
+      "digest": "a32277b9ad94df898b44c31e15ccb5d8089e663a1a794fbb8727bf09883fab28",
+      "bytes": 928,
+      "arrived": 100
+    },
+    {
+      "label": "OldLineB",
+      "serial": "71002",
+      "digest": "d9950edd6c0ac4d0c159cd7ff9284d1d9e502512f8f0609ff26f1c665eae8610",
+      "bytes": 542,
+      "arrived": 150
+    },
+    {
+      "label": "NewLineA",
+      "serial": "71003",
+      "digest": "09c97ea4da8b294c2ada087d6c91259bda2830fbadac7c3497263aee7ec2eebc",
+      "bytes": 506,
+      "arrived": 200
+    },
+    {
+      "label": "NewLineB",
+      "serial": "71004",
+      "digest": "280828ee8787aea646c63b689604da982e7881f5db07e51f3dd42916e62b3380",
+      "bytes": 522,
+      "arrived": 250
+    }
+  ]
+}

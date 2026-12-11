@@ -21,8 +21,8 @@ export interface Witness {
   signature: string;
 }
 
-export function review(input: Capsule[]): Result {
-  const intake = receive(input);
+export function review(input: readonly Capsule[]): Result {
+  const intake = receive([...input]);
   const batches = [...intake.batches.entries()].sort(([a], [b]) => a - b).map(([number, items]) => {
     const trace = replay(number, items);
     return { trace, decision: evaluate(trace) };

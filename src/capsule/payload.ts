@@ -1,4 +1,5 @@
 import type { Entry, Piece } from "./layout.js";
+import { isReading, shortIntegerProjection, unitCode, unitFromCode, type Reading } from "./measure.js";
 
 export interface Recipe {
   slot: "recipe";
@@ -20,9 +21,21 @@ export interface Check {
   slot: "check";
   first: number;
   last: number;
+  /** Coarse short-integer reading (legacy u32 field; for precision records this is the whole-unit projection). */
   measured: number;
   result: "accept" | "hold";
+  /** Exact reading in the device's original unit with all recorded digits. */
+  reading?: Reading;
 }
+
+/**
+ * Extended check record (20 bytes), recognised by size + tag:
+ * u16 first, u16 last, u32 coarse measured, u8 result flag,
+ * u8 extension tag (1), u8 scale, u8 unit code, u64 exact significand.
+ * The first nine bytes stay layout-compatible with the legacy check record.
+ */
+export const CHECK_EXT_SIZE = 20;
+const CHECK_EXT_TAG = 1;
 export interface Close {
   slot: "close";
   last: number;
@@ -64,12 +77,25 @@ export function decode(entry: Entry, data: Buffer): Payload {
       return { slot, phase, sequence, start, finish, area, amount };
     }
     case "check": {
-      size(data, 9);
       const first = data.readUInt16BE(0);
       const last = data.readUInt16BE(2);
       const measured = data.readUInt32BE(4);
-      if (!first || first > last || data[8] > 1) throw new Error("invalid inspection");
-      return { slot, first, last, measured, result: data[8] ? "accept" : "hold" };
+      const flag = data[8]!;
+      if (!first || first > last || flag > 1) throw new Error("invalid inspection");
+      if (data.length === 9) {
+        return { slot, first, last, measured, result: flag ? "accept" : "hold" };
+      }
+      if (data.length === CHECK_EXT_SIZE) {
+        if (data[9] !== CHECK_EXT_TAG) throw new Error("invalid inspection extension tag");
+        const scale = data[10]!;
+        const unit = unitFromCode(data[11]!);
+        if (scale > 9) throw new Error("invalid inspection precision");
+        const significand = data.readBigUInt64BE(12);
+        const reading: Reading = { digits: significand.toString(), scale, unit };
+        if (!isReading(reading)) throw new Error("invalid inspection reading");
+        return { slot, first, last, measured, result: flag ? "accept" : "hold", reading };
+      }
+      throw new Error("wrong payload size");
     }
     case "close":
       size(data, 8);
@@ -103,11 +129,31 @@ export function encode(batch: number, edition: number, record: Payload): Piece {
       }
       break;
     case "check":
-      payload = Buffer.alloc(9);
-      payload.writeUInt16BE(record.first, 0);
-      payload.writeUInt16BE(record.last, 2);
-      payload.writeUInt32BE(record.measured, 4);
-      payload[8] = Number(record.result === "accept");
+      if (record.reading) {
+        const reading = record.reading;
+        if (!isReading(reading)) throw new Error("invalid precision reading");
+        const coarse = shortIntegerProjection(reading);
+        const code = unitCode(reading.unit);
+        const significand = BigInt(reading.digits);
+        if (significand < 0n || significand > 0xffffffffffffffffn) {
+          throw new Error("precision reading exceeds u64");
+        }
+        payload = Buffer.alloc(CHECK_EXT_SIZE);
+        payload.writeUInt16BE(record.first, 0);
+        payload.writeUInt16BE(record.last, 2);
+        payload.writeUInt32BE(coarse, 4);
+        payload[8] = Number(record.result === "accept");
+        payload[9] = CHECK_EXT_TAG;
+        payload[10] = reading.scale;
+        payload[11] = code;
+        payload.writeBigUInt64BE(significand, 12);
+      } else {
+        payload = Buffer.alloc(9);
+        payload.writeUInt16BE(record.first, 0);
+        payload.writeUInt16BE(record.last, 2);
+        payload.writeUInt32BE(record.measured, 4);
+        payload[8] = Number(record.result === "accept");
+      }
       break;
     case "close":
       payload = Buffer.alloc(8);

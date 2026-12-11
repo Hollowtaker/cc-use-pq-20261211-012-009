@@ -1,0 +1,20 @@
+{
+  "capsules": [
+    {
+      "label": "OldLineA",
+      "file": "capsules/OldLineA.bin"
+    },
+    {
+      "label": "OldLineB",
+      "file": "capsules/OldLineB.bin"
+    },
+    {
+      "label": "NewLineA",
+      "file": "capsules/NewLineA.bin"
+    },
+    {
+      "label": "NewLineB",
+      "file": "capsules/NewLineB.bin"
+    }
+  ]
+}

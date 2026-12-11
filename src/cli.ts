@@ -10,6 +10,7 @@ import { csvReport, operatingReport } from "./quality/report.js";
 import { parsePlan, plan } from "./dispatch/plan.js";
 import { openBundle, packTicket, type Bundle } from "./dispatch/compact.js";
 import { acknowledge, checkHandover, handover, type Acknowledgment, type Ticket } from "./dispatch/handover.js";
+import { buildOfflineDelivery, openOfflineDelivery, type DeliveryConfig } from "./delivery/offline.js";
 
 function batchNumber(raw: string): number {
   const result = Number(raw);
@@ -104,6 +105,28 @@ async function operational(args: string[]): Promise<boolean> {
     const checked = openBundle(data, first);
     if (!checked.ok) process.exitCode = 1;
     output(checked);
+    return true;
+  }
+  if (action === "deliver" || action === "offline" || action === "pack-delivery" || action === "pack-offline") {
+    operands(args, 4);
+    const input = await loadManifest(manifest);
+    const config = (await readJson(first, 256 * 1024)) as DeliveryConfig;
+    const pkg = buildOfflineDelivery(input, config ?? {});
+    await writeFile(second, JSON.stringify(pkg) + "\n", { flag: "wx" });
+    output({
+      package: second, bytes: pkg.report.fileBytes, capBytes: pkg.capBytes,
+      digest: pkg.digest, included: pkg.report.includedBatches,
+      excluded: pkg.report.excluded.map(row => ({ batch: row.batch, stage: row.stage, reason: row.reason })),
+      complete: pkg.report.complete,
+    });
+    return true;
+  }
+  if (action === "open-delivery" || action === "open-offline" || action === "verify-delivery") {
+    if (args.length !== 2 && args.length !== 3) throw new Error("wrong number of arguments");
+    const data = await readJson(manifest, 16 * 1024 * 1024 + 1);
+    const receipt = openOfflineDelivery(data, args.length === 3 ? first : undefined);
+    if (!receipt.ok) process.exitCode = 1;
+    output(receipt);
     return true;
   }
   if (action === "acknowledge") {

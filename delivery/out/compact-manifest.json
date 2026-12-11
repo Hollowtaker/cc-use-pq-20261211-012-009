@@ -1,0 +1,44 @@
+{
+  "capsules": [
+    {
+      "label": "CB-2401",
+      "file": "compact/CB-2401.bin"
+    },
+    {
+      "label": "CB-2402",
+      "file": "compact/CB-2402.bin"
+    },
+    {
+      "label": "CB-2403",
+      "file": "compact/CB-2403.bin"
+    },
+    {
+      "label": "CB-2404",
+      "file": "compact/CB-2404.bin"
+    },
+    {
+      "label": "CB-2405",
+      "file": "compact/CB-2405.bin"
+    },
+    {
+      "label": "CB-2406",
+      "file": "compact/CB-2406.bin"
+    },
+    {
+      "label": "CB-2407",
+      "file": "compact/CB-2407.bin"
+    },
+    {
+      "label": "CB-2408",
+      "file": "compact/CB-2408.bin"
+    },
+    {
+      "label": "CB-2409",
+      "file": "compact/CB-2409.bin"
+    },
+    {
+      "label": "CB-2410",
+      "file": "compact/CB-2410.bin"
+    }
+  ]
+}

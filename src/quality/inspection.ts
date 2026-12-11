@@ -1,5 +1,6 @@
 import type { Item, Locator } from "../capsule/intake.js";
 import type { Check } from "../capsule/payload.js";
+import { compareReadings, legacyReading, type Reading } from "../capsule/measure.js";
 import type { Batch } from "./replay.js";
 
 export interface Decision {
@@ -7,6 +8,10 @@ export interface Decision {
   state: "accepted" | "held";
   covered: number[];
   measuredMaximum: number | null;
+  /** Exact threshold reading derived from the recipe limit (JSON-safe). */
+  thresholdReading?: Reading;
+  /** Exact maximum among the checks that cleared coverage, in original units. */
+  maximumReading?: Reading | null;
   reasons: string[];
   evidence: Locator[];
 }
@@ -18,6 +23,10 @@ export function evaluate(batch: Batch): Decision {
   };
   if (!batch.recipe || !batch.close || !batch.steps.length) return result;
   const { limit } = batch.recipe.value;
+  // Recipe limits are registered as integer values in the recipe nominal unit;
+  // legacy checks share that integer scale, precision checks align exactly.
+  const threshold: Reading = legacyReading(limit);
+  result.thresholdReading = threshold;
   const checks: Item<Check>[] = batch.checks.filter(item => item.closedCapsule);
   const covered = new Set<number>();
   const selected: Locator[] = [];
@@ -28,12 +37,17 @@ export function evaluate(batch: Batch): Decision {
       result.reasons.push("inspection extends beyond completed stages");
       continue;
     }
-    if (mark === "hold" || measured > limit) {
+    const reading: Reading = check.value.reading ?? legacyReading(measured);
+    const overLimit = compareReadings(reading, threshold) > 0;
+    if (mark === "hold" || overLimit) {
       result.reasons.push("inspection did not clear " + first + "–" + end);
       continue;
     }
     for (let n = first; n <= end; n++) covered.add(n);
     result.measuredMaximum = Math.max(result.measuredMaximum ?? 0, measured);
+    if (!result.maximumReading || compareReadings(reading, result.maximumReading) > 0) {
+      result.maximumReading = reading;
+    }
     selected.push(check.from);
   }
   result.covered = [...covered].sort((a, b) => a - b);

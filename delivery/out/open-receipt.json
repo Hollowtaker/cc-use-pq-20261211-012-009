@@ -1,0 +1,158 @@
+{
+  "ok": true,
+  "complete": true,
+  "site": "ReceivingDesk",
+  "capBytes": 131072,
+  "digest": "bf352a8c90dd56275730a0c6f4fa2c9b919fc546ccb809c8363df7a6627833fd",
+  "verified": [
+    {
+      "batch": 2401,
+      "state": "accepted",
+      "readings": [
+        {
+          "interval": "1-2",
+          "text": "81",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "batch": 2402,
+      "state": "accepted",
+      "readings": [
+        {
+          "interval": "1-2",
+          "text": "88",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "batch": 2403,
+      "state": "accepted",
+      "readings": [
+        {
+          "interval": "1-2",
+          "text": "90",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "batch": 2404,
+      "state": "accepted",
+      "readings": [
+        {
+          "interval": "1-2",
+          "text": "89.996 µm",
+          "unit": "um"
+        }
+      ]
+    },
+    {
+      "batch": 2405,
+      "state": "held",
+      "readings": [
+        {
+          "interval": "1-2",
+          "text": "90.004 µm",
+          "unit": "um"
+        }
+      ]
+    },
+    {
+      "batch": 2406,
+      "state": "accepted",
+      "readings": [
+        {
+          "interval": "1-2",
+          "text": "88.500 µm",
+          "unit": "um"
+        }
+      ]
+    },
+    {
+      "batch": 2407,
+      "state": "held",
+      "readings": [
+        {
+          "interval": "1-2",
+          "text": "92",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "batch": 2408,
+      "state": "held",
+      "readings": [
+        {
+          "interval": "1-2",
+          "text": "80",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "batch": 2409,
+      "state": "held",
+      "readings": [
+        {
+          "interval": "1-2",
+          "text": "91.250 µm",
+          "unit": "um"
+        }
+      ]
+    },
+    {
+      "batch": 2410,
+      "state": "held",
+      "readings": [
+        {
+          "interval": "1-2",
+          "text": "86",
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "included": [
+    2401,
+    2402,
+    2403,
+    2404,
+    2405,
+    2406,
+    2407,
+    2408,
+    2409,
+    2410
+  ],
+  "excluded": [],
+  "reconciliation": [
+    {
+      "label": "NewLineA",
+      "status": "digest",
+      "detail": "summary digest differs from capsule material hash",
+      "actualBytes": 506
+    },
+    {
+      "label": "NewLineB",
+      "status": "match",
+      "actualBytes": 522
+    },
+    {
+      "label": "OldLineA",
+      "status": "match",
+      "actualBytes": 928
+    },
+    {
+      "label": "OldLineB",
+      "status": "size",
+      "detail": "summary 542 != actual 529",
+      "summaryBytes": 542,
+      "actualBytes": 529
+    }
+  ],
+  "findings": []
+}

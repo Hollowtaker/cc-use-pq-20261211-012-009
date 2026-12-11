@@ -1,0 +1,151 @@
+{
+  "ok": true,
+  "complete": false,
+  "site": "ReceivingDesk",
+  "capBytes": 6144,
+  "digest": "db3e6dba6ce86817da3d0871735ea63395fececd0d103074fec3fec19aeb7bea",
+  "verified": [
+    {
+      "batch": 2401,
+      "state": "accepted",
+      "readings": [
+        {
+          "interval": "1-2",
+          "text": "81",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "batch": 2402,
+      "state": "accepted",
+      "readings": [
+        {
+          "interval": "1-2",
+          "text": "88",
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "included": [
+    2401,
+    2402
+  ],
+  "excluded": [
+    {
+      "batch": 2403,
+      "stage": "budget",
+      "reason": "package cap 6144 bytes cannot hold batch evidence (section 1751 bytes, compact capsule 262 bytes)",
+      "neededBytes": 1751,
+      "compactSize": 262,
+      "labels": [
+        "CB-2403"
+      ],
+      "codes": []
+    },
+    {
+      "batch": 2404,
+      "stage": "budget",
+      "reason": "package cap 6144 bytes cannot hold batch evidence (section 1799 bytes, compact capsule 273 bytes)",
+      "neededBytes": 1799,
+      "compactSize": 273,
+      "labels": [
+        "CB-2404"
+      ],
+      "codes": []
+    },
+    {
+      "batch": 2405,
+      "stage": "budget",
+      "reason": "package cap 6144 bytes cannot hold batch evidence (section 1827 bytes, compact capsule 273 bytes)",
+      "neededBytes": 1827,
+      "compactSize": 273,
+      "labels": [
+        "CB-2405"
+      ],
+      "codes": []
+    },
+    {
+      "batch": 2406,
+      "stage": "budget",
+      "reason": "package cap 6144 bytes cannot hold batch evidence (section 1811 bytes, compact capsule 281 bytes)",
+      "neededBytes": 1811,
+      "compactSize": 281,
+      "labels": [
+        "CB-2406"
+      ],
+      "codes": []
+    },
+    {
+      "batch": 2407,
+      "stage": "budget",
+      "reason": "package cap 6144 bytes cannot hold batch evidence (section 1784 bytes, compact capsule 262 bytes)",
+      "neededBytes": 1784,
+      "compactSize": 262,
+      "labels": [
+        "CB-2407"
+      ],
+      "codes": []
+    },
+    {
+      "batch": 2408,
+      "stage": "budget",
+      "reason": "package cap 6144 bytes cannot hold batch evidence (section 1783 bytes, compact capsule 262 bytes)",
+      "neededBytes": 1783,
+      "compactSize": 262,
+      "labels": [
+        "CB-2408"
+      ],
+      "codes": []
+    },
+    {
+      "batch": 2409,
+      "stage": "budget",
+      "reason": "package cap 6144 bytes cannot hold batch evidence (section 1839 bytes, compact capsule 281 bytes)",
+      "neededBytes": 1839,
+      "compactSize": 281,
+      "labels": [
+        "CB-2409"
+      ],
+      "codes": []
+    },
+    {
+      "batch": 2410,
+      "stage": "budget",
+      "reason": "package cap 6144 bytes cannot hold batch evidence (section 1926 bytes, compact capsule 307 bytes)",
+      "neededBytes": 1926,
+      "compactSize": 307,
+      "labels": [
+        "CB-2410"
+      ],
+      "codes": []
+    }
+  ],
+  "reconciliation": [
+    {
+      "label": "NewLineA",
+      "status": "digest",
+      "detail": "summary digest differs from capsule material hash",
+      "actualBytes": 506
+    },
+    {
+      "label": "NewLineB",
+      "status": "match",
+      "actualBytes": 522
+    },
+    {
+      "label": "OldLineA",
+      "status": "match",
+      "actualBytes": 928
+    },
+    {
+      "label": "OldLineB",
+      "status": "size",
+      "detail": "summary 542 != actual 529",
+      "summaryBytes": 542,
+      "actualBytes": 529
+    }
+  ],
+  "findings": []
+}
